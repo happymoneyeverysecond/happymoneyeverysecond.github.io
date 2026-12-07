@@ -186,22 +186,25 @@
 
     .pick.first { order: -1; }
 
-    /* Google 官方徽章：图片上下各有透明边，负边距抵掉，黑底部分和旁边的按钮一样高 */
-    .play-badge {
+    /* 商店官方徽章（Google Play、微软商店），图片本身不改，只调大小，黑底部分和旁边的按钮一样高 */
+    .store-badge {
       display: block;
-      margin: -9px 0;
       border-radius: 12px;
       transition: transform .12s ease;
     }
 
-    .play-badge img {
+    .store-badge img {
       display: block;
       width: auto;
-      height: 81px;
+      height: 62px;
     }
 
-    .play-badge:hover { transform: translateY(-2px); }
-    .play-badge:active { transform: translateY(1px); }
+    /* Google 的图片上下各有透明边，负边距抵掉 */
+    .store-badge.play { margin: -9px 0; }
+    .store-badge.play img { height: 81px; }
+
+    .store-badge:hover { transform: translateY(-2px); }
+    .store-badge:active { transform: translateY(1px); }
 
     .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: translateY(1px); }
@@ -489,14 +492,13 @@
             <div class="meta"><span id="version"></span>国内安卓手机 | 安卓 7.0 及以上 | 免费</div>
           </div>
           <div class="pick" id="pick-windows">
-            <a class="btn ghost" id="windows" href="#" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg>
-              下载电脑版
+            <a class="store-badge" id="windows" href="#" rel="noopener">
+              <img src="microsoft-store-badge-zh.svg" alt="从 Microsoft Store 下载电脑版" width="227" height="62">
             </a>
             <div class="meta">Windows 10 / 11 | 免费 | 微软商店</div>
           </div>
           <div class="pick">
-            <a class="play-badge" id="play" href="https://play.google.com/store/apps/details?id=com.paytick" rel="noopener">
+            <a class="store-badge play" id="play" href="https://play.google.com/store/apps/details?id=com.paytick" rel="noopener">
               <img src="google-play-badge-zh.png" alt="去 Google Play 下载" width="209" height="81">
             </a>
             <div class="meta">海外安卓手机 | 免费 | Google Play</div>
@@ -610,10 +612,9 @@
       download.href = RELEASE.apk;
       var windows = document.getElementById('windows');
       windows.href = RELEASE.windows;
-      // 在电脑上打开：电脑版按钮排前面、变成实心，安卓版退成描边
+      // 在电脑上打开：电脑版排前面，安卓版退成描边
       if (!/Android|iPhone|iPad|Mobile|HarmonyOS/i.test(navigator.userAgent)) {
         document.getElementById('pick-windows').classList.add('first');
-        windows.classList.remove('ghost');
         download.classList.add('ghost');
       }
       if (RELEASE.version) document.getElementById('version').textContent = 'v' + RELEASE.version + ' · ';
