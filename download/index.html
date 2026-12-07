@@ -455,7 +455,6 @@
     <header class="hero">
       <img class="icon" src="../icon.png" alt="" width="88" height="88">
       <h1>秒薪：一个计算每秒薪资的小桌宠(*╹▽╹*)</h1>
-      <p class="tagline"></p>
 
       <div class="ticker" aria-live="off">
         <div class="label">打开这个页面以来，你已经挣了</div>
@@ -533,8 +532,6 @@
     </section>
 
     <section>
-      <h2></h2>
-      <p class="sub"></p>
       <video class="video" src="promo-zh.mp4" controls preload="none" playsinline poster="shot-1-dash.webp"></video>
     </section>
 
@@ -542,10 +539,10 @@
       <h2>全部功能永久免费，可付费解锁部分外观</h2>
       <p class="sub">赠送三天试用，喜欢再下单</p>
       <div class="pro">
-        <div class="price">¥5.99</div>
+        <div class="price">¥3.99</div>
         <p><b>秒薪 Pro，一次买断</b></p>
-        <p>解锁小鸟、小狗、小猫+全部配色+更多气泡样式+自定义昵称。
-         <p></p> 无需订阅，没有广告。</p>
+        <p>解锁小鸟、小狗、小猫+全部配色+更多气泡样式+自定义昵称。</p>
+        <p>无需订阅，没有广告。</p>
         <p class="fine">仅限安卓中国区。电脑版 Pro 需在微软商店购买，价格以付款页面为准。</p>
       </div>
     </section>
@@ -576,12 +573,12 @@
   </div>
 
   <script>
-    // 发新版时只改这里。安装包传到本仓库的 Release，文件名固定叫 Paytick.apk，链接就一直指向最新版
+    // 发新版时只改这里。国内版安装包传到本仓库的 Release（标签 cn-版本号），文件名带 -cn，和 Play 版区分开
     var RELEASE = {
-      version: '',   // 比如 '1.2.1'，留空就不显示版本号
-      apk: 'https://github.com/happymoneyeverysecond/happymoneyeverysecond.github.io/releases/latest/download/Paytick.apk',
+      version: '1.2.2',   // 留空就不显示版本号
+      apk: 'https://github.com/happymoneyeverysecond/happymoneyeverysecond.github.io/releases/download/cn-1.2.2/Paytick-1.2.2-cn.apk',
       mirror: '',    // 国内备用下载地址（网盘分享链接），留空就不显示
-      windows: 'https://apps.microsoft.com/search?query=Paytick' // 电脑版的微软商店页面。拿到商店 ID 后换成 https://apps.microsoft.com/detail/商店ID
+      windows: 'https://apps.microsoft.com/detail/9NVR7T477X7K' // 电脑版的微软商店页面
     };
 
     (function () {
