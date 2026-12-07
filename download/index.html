@@ -234,38 +234,6 @@
       color: var(--text-2);
     }
 
-    .qr {
-      display: none;
-      margin-top: 8px;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 18px 12px 12px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--surface);
-      color: var(--text-2);
-      font-size: 14px;
-      text-align: start;
-    }
-
-    .qr img {
-      width: 108px;
-      height: 108px;
-      border-radius: 8px;
-      background: #fff;
-    }
-
-    .qr b {
-      display: block;
-      color: var(--text);
-      font-size: 15px;
-    }
-
-    /* 只在电脑上露出二维码：手机上自己扫自己没意义 */
-    @media (hover: hover) and (pointer: fine) and (min-width: 720px) {
-      .qr { display: flex; }
-    }
-
     /* ---------- 桌宠走一排 ---------- */
     .parade {
       position: relative;
@@ -506,10 +474,6 @@
         </div>
         <div class="alt">
           <a id="mirror" href="#" hidden>下载慢？走备用线路</a>
-        </div>
-        <div class="qr">
-          <img src="qr.svg" alt="下载页二维码" width="108" height="108">
-          <div><b>手机扫码下载</b>用浏览器或相机扫一扫，<br>微信里扫到后请选“在浏览器打开”。</div>
         </div>
       </div>
     </header>
